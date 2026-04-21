@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Asmaa ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e50, #fc913a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* Glass Effect Card */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Button */
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #fff;
+    color: #ff4e50;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4e50;
+    color: white;
+}
+
+/* Heart Animation */
+.heart {
+    position: absolute;
+    color: #ffdde1;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+/* Animations */
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h1>❤️ أسماء ❤️</h1>
+    <p id="message">
+        انتي أجمل حاجة حصلت في حياتي ✨
+    </p>
+    <button onclick="changeMessage()">اضغطي هنا 💌</button>
+</div>
+
+<script>
+
+/* Messages */
+const messages = [
+    "بحبك يا أسماء ❤️",
+    "انتي النور في حياتي ✨",
+    "معاكي الدنيا أحلى 🌍",
+    "مش عايز غيرك في حياتي 💍",
+    "انتي كل حاجة ليا 💖"
+];
+
+function changeMessage() {
+    const random = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").innerText = messages[random];
+}
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
